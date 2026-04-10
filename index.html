@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthHarvest - Smart Crop Health Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CropCare</h1>
+            <p>Smart crop monitoring for healthier harvests</p>
+            <div class="header-stats">
+                <div class="stat-box">
+                    <span class="stat-number" id="totalScans">0</span>
+                    <span class="stat-text">Scans Today</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" id="avgHealth">--</span>
+                    <span class="stat-text">Avg Health</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" id="weatherTemp">--°C</span>
+                    <span class="stat-text">Temperature</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-box" id="uploadBox">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Drop your crop image here or click to browse</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <button class="btn-upload" onclick="document.getElementById('fileInput').click()">Select Image</button>
+                </div>
+
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <img id="previewImage" src="" alt="Preview">
+                    <div class="analysis-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="deepAnalysis" checked>
+                            <span>Deep Analysis (More Accurate)</span>
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="weatherContext" checked>
+                            <span>Include Weather Context</span>
+                        </label>
+                    </div>
+                    <button class="btn-analyze" id="analyzeBtn">Start Analysis</button>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>Health Report</h2>
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3 id="diseaseTitle">Crop Status</h3>
+                        <span class="confidence" id="confidenceScore">95%</span>
+                    </div>
+                    <p class="disease-description" id="diseaseDesc"></p>
+                    
+                    <div class="recommendations">
+                        <h4>Recommended Actions</h4>
+                        <ul id="recommendationsList"></ul>
+                    </div>
+
+                    <div class="treatment">
+                        <h4>Treatment Plan</h4>
+                        <p id="treatmentText"></p>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Severity</span>
+                            <span class="stat-value" id="severityLevel">Low</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Action Required</span>
+                            <span class="stat-value" id="actionRequired">Monitor</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Spread Risk</span>
+                            <span class="stat-value" id="spreadRisk">Low</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Recovery Time</span>
+                            <span class="stat-value" id="recoveryTime">--</span>
+                        </div>
+                    </div>
+
+                    <div class="weather-impact" id="weatherImpact" style="display: none;">
+                        <h4>Weather Considerations</h4>
+                        <p id="weatherText"></p>
+                    </div>
+
+                    <div class="similar-cases">
+                        <h4>Detailed Metrics</h4>
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <span class="metric-label">Leaf Damage</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="leafDamage"></div>
+                                </div>
+                                <span class="metric-value" id="leafDamageVal">0%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Color Health</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="colorHealth"></div>
+                                </div>
+                                <span class="metric-value" id="colorHealthVal">0%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Structure Quality</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="structureQuality"></div>
+                                </div>
+                                <span class="metric-value" id="structureQualityVal">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-secondary" onclick="resetApp()">New Analysis</button>
+                    <button class="btn-secondary" onclick="exportReport()">Export Report</button>
+                    <button class="btn-secondary" onclick="saveToHistory()">Save Results</button>
+                </div>
+            </div>
+
+            <div class="history-section" id="historySection" style="display: none;">
+                <h2>Previous Analyses</h2>
+                <div id="historyList" class="history-list"></div>
+                <button class="btn-secondary" onclick="clearHistory()">Clear History</button>
+            </div>
+
+            <div class="features">
+                <div class="feature-card" onclick="document.getElementById('fileInput').click()">
+                    <div class="icon">•</div>
+                    <h3>Disease Detection</h3>
+                    <p>Identify plant diseases and health issues from leaf images</p>
+                </div>
+                <div class="feature-card" onclick="toggleHistory()">
+                    <div class="icon">•</div>
+                    <h3>Track Progress</h3>
+                    <p>Monitor crop health trends over time</p>
+                </div>
+                <div class="feature-card" onclick="showWeatherInfo()">
+                    <div class="icon">•</div>
+                    <h3>Smart Recommendations</h3>
+                    <p>Get advice based on current conditions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🧪</div>
+                    <h3>Expert Guidance</h3>
+                    <p>Science-backed treatment protocols</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">•</div>
+                    <h3>Detailed Reports</h3>
+                    <p>Comprehensive analysis you can share</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"></div>
+                    <h3>High Accuracy</h3>
+                    <p>Reliable results you can trust</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>CropCare &copy; 2025 &mdash; Supporting sustainable agriculture</p>
+        </footer>
+    </div>
+
+    <div class="loader" id="loader" style="display: none;">
+        <div class="spinner"></div>
+        <p>Analyzing crop health...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
